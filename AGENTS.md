@@ -40,7 +40,8 @@ use the editor.
 - Render the enquiry world map from finite Natural Earth geometry with library-managed wheel/pinch zoom and pan; do not imply selected countries are office locations.
 - Scroll reveals use IntersectionObserver after hydration, leave content visible without JavaScript, and respect reduced motion.
 
-- Keep the signature homepage artwork as a high-priority absolute image behind the copy; share frosted-glass CSS tokens across surfaces with an opaque fallback for browsers without backdrop filtering.
+- Keep the selected homepage photo as a high-priority absolute image behind transparent copy; share glass CSS tokens across surfaces with an opaque fallback for browsers without backdrop filtering.
 - Animate navigation glass lenses with CSS pseudo-elements, not item dimensions, to avoid layout shifts; support focus, active pages, expanded Products and reduced motion.
-- Use uploaded landscape asset images as fixed decorative page backdrops with a light readability veil; keep the signature homepage artwork separate and select backgrounds deterministically from the route.
+- Use uploaded landscape asset images as fixed decorative subpage backdrops with a light readability veil; keep the editorial homepage photo separate and select backgrounds deterministically from the route.
+- Scope photographic homepage styling under agriculture-home and the transparent original header under home-header, so subpage layouts stay unchanged.
 - Use clear-glass refraction tokens over landscape backdrops; animate control reflections only during interaction and disable motion for reduced-motion users, keeping text stable and readable.

@@ -134,9 +134,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="site-landscape" aria-hidden="true">
+      {pathname !== "/" && <div className="site-landscape" aria-hidden="true">
         <img src={background.asset.url} alt="" width="1920" height={background.height} fetchPriority="high" />
-      </div>
+      </div>}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteHeader />
       <Outlet />

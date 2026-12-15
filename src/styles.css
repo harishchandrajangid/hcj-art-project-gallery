@@ -29,6 +29,9 @@
   --background: oklch(1 0 0);
   --canvas: oklch(0.925 0.018 265);
   --landscape-veil: color-mix(in oklab, var(--background) 62%, transparent);
+  --hero-ink: oklch(0.18 0.025 160);
+  --hero-foreground: oklch(0.99 0.004 110);
+  --hero-overlay: linear-gradient(90deg, color-mix(in oklab, var(--hero-ink) 72%, transparent), color-mix(in oklab, var(--hero-ink) 20%, transparent) 85%);
   --foreground: oklch(0.23 0.025 265);
   --primary: oklch(0.46 0.095 195);
   --primary-foreground: oklch(1 0 0);
@@ -414,3 +417,47 @@ img { max-width: 100%; }
   :is(.primary-button, .outline-button, .text-button, .map-controls button, .mobile-toggle, .dialog-close, .desktop-nav > a, .products-menu > button, .services-nav a, .products-dropdown a, .mobile-menu a):is(:hover, :focus-visible, :active)::after { animation: liquid-flow 1.8s ease-in-out infinite alternate; }
   :is(.primary-button, .outline-button, .text-button, .map-controls button, .mobile-toggle):active { transform: translateY(1px) scale(.97); }
 }
+
+/* Photographic, editorial homepage; original navigation stays intact. */
+.site-header.home-header { background: transparent; backdrop-filter: none; border-bottom-color: transparent; }
+.home-header .services-nav { border-top-color: color-mix(in oklab, var(--hero-foreground) 28%, transparent); }
+.home-header .services-nav a { color: var(--hero-foreground); }
+.home-header .services-nav a::before { opacity: .12; }
+.home-header .site-logo { background: color-mix(in oklab, var(--background) 80%, transparent); border-radius: 14px; padding: 8px 12px; }
+.agriculture-home { background: var(--background); }
+.agriculture-home .home-intro { margin-top: -128px; min-height: clamp(850px, 95svh, 1000px); padding: 210px max(40px, calc((100vw - 1160px) / 2)) 190px; display: flex; align-items: center; }
+.agriculture-home .home-intro::after { background: var(--hero-overlay); }
+.agriculture-home .home-landscape { object-position: center; }
+.agriculture-home .intro-copy { max-width: 850px; padding: 0; margin: 0; text-align: left; }
+.agriculture-home .intro-copy .eyebrow { color: var(--hero-foreground); margin-bottom: 28px; }
+.agriculture-home .intro-copy h1 { font-family: var(--font-sans); font-size: clamp(52px, 6.3vw, 88px); font-weight: 500; line-height: 1.02; letter-spacing: -4px; color: var(--hero-foreground); }
+.agriculture-home .intro-copy h1 span { background: none; color: var(--hero-foreground); }
+.agriculture-home .intro-copy p { color: var(--hero-foreground); margin: 0; max-width: 470px; font-size: 17px; line-height: 1.65; }
+.agriculture-home .intro-actions { justify-content: flex-start; margin-top: 30px; }
+.agriculture-home .intro-actions .text-button { color: var(--hero-foreground); background: color-mix(in oklab, var(--background) 12%, transparent); }
+.home-solutions { position: absolute; bottom: 32px; left: max(40px, calc((100vw - 1160px) / 2)); right: max(40px, calc((100vw - 1160px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 30px; border-top: 1px solid color-mix(in oklab, var(--hero-foreground) 35%, transparent); padding-top: 25px; color: var(--hero-foreground); }
+.home-solutions p { font-size: 25px; letter-spacing: -.6px; line-height: 1.3; margin: 0; }
+.home-solutions > span { font-size: 12px; }
+.home-solutions .scroll-cue { position: static; transform: none; color: var(--hero-foreground); font-size: 12px; letter-spacing: 0; }
+.home-solutions .scroll-cue span { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--glass-edge); color: var(--hero-foreground); }
+.agriculture-home .purpose-section { text-align: left; padding-top: 110px; }
+.agriculture-home .purpose-section h2 { font-size: clamp(28px, 3.5vw, 45px); letter-spacing: -1.8px; line-height: 1.3; font-weight: 450; max-width: 1060px; margin-left: 0; }
+.agriculture-home .stats-grid { padding-top: 36px; border-top: 1px solid var(--border); }
+.agriculture-home .home-services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.agriculture-home .service-card { padding: 40px; min-height: 330px; background: var(--glass-refraction), var(--secondary); }
+.agriculture-home .service-card h2 { font-size: 29px; }
+.agriculture-home .service-card p { max-width: 440px; }
+.agriculture-home .innovation-section { border-top: 1px solid var(--border); padding-top: 85px; }
+@media (max-width: 760px) {
+  .agriculture-home .home-intro { margin-top: -74px; min-height: 850px; padding: 145px 25px 200px; }
+  .agriculture-home .intro-copy h1 { font-size: clamp(44px, 8vw, 62px); letter-spacing: -2.5px; }
+  .agriculture-home .intro-copy p { font-size: 15px; }
+  .home-solutions { left: 25px; right: 25px; flex-wrap: wrap; gap: 20px; }
+  .home-solutions p { font-size: 21px; }
+  .home-solutions > span { display: none; }
+  .agriculture-home .purpose-section { padding-top: 65px; }
+  .agriculture-home .purpose-section h2 { letter-spacing: -1px; }
+  .agriculture-home .service-card { padding: 28px; }
+  .home-header .mobile-toggle { border-radius: 50%; background: var(--glass-solid); }
+}
+@media (max-width: 520px) { .agriculture-home .home-services { grid-template-columns: 1fr; } }
