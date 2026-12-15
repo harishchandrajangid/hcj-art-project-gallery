@@ -1,4 +1,5 @@
 # Current work
+- [x] Strengthen clear glass against a pearl-grey backdrop and verify moving button reflections on desktop and phone.
 - [x] Place the signature homepage artwork behind the heading.
 - [x] Restore the original two-row header styling.
 - [x] Apply liquid-glass buttons and boxes site-wide, keep the headline transparent, and check desktop and phone views.
