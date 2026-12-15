@@ -1,5 +1,5 @@
 # Current work
-- [x] Recreate the HCJ ART homepage and shared navigation closely.
-- [x] Copy service, portfolio, books, games, AI, and company pages with original media.
-- [x] Check desktop and mobile navigation and page rendering.
-- Contact form intentionally omitted at the user's request.
+- [x] Redesign the site with a polished dark gradient theme and subtle interactions.
+- [x] Present portfolio projects as cards and restructure service and product pages into grouped sections.
+- [x] Restore the original Products links and check desktop and phone interactions.
+- Contact form intentionally omitted at the user’s request.

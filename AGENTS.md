@@ -30,7 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project conventions
-- Keep the finite migrated HCJ ART pages in `src/content` as original Markdown and render them with the shared ContentPage; this preserves source copy without duplicating layouts.
+- Keep finite migrated copy in `src/content` as original Markdown; ContentPage groups service/product content into panels and PortfolioPage renders project cards, preserving source wording with purpose-built layouts.
 - Shared site navigation and footer render around the root Outlet so all migrated pages stay consistent.
-- Preserve original public media with Lovable Asset pointers; use semantic color tokens in styles.css for the close-match design.
+- Preserve original public media with Lovable Asset pointers; use semantic color tokens in styles.css for the dark gradient design.
 - Keep a dedicated file route for each original public page to preserve navigation and shareable URLs.
+
+- Keep image expansion in native dialogs and menu expansion in explicit button state, with keyboard dismissal and reduced-motion styling, so interactions remain accessible without extra dependencies.

@@ -6,6 +6,7 @@ import logo from '../assets/hcj-logo.png.asset.json';
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
   useEffect(() => setReady(true), []);
   return <header className="site-header">
     <a className="skip-link" href="#content">Skip to content</a>
@@ -13,13 +14,13 @@ export function SiteHeader() {
       <Link to="/" aria-label="HCJ ART home" className="site-logo"><img src={logo.url} width="90" height="42" alt="HCJ ART" /></Link>
       <nav aria-label="Main navigation" className="desktop-nav">
         <Link to="/" activeProps={{ className: 'active' }} activeOptions={{ exact: true }}>Home</Link>
-        <div className="products-menu"><button type="button">Products <ChevronDown size={12}/></button><div className="products-dropdown"><Link to="/books">Book by Harish</Link><Link to="/apps-games">Apps &amp; Games</Link><Link to="/company-hcjartholdings">HCJ ART Holdings</Link></div></div>
+        <div className="products-menu" onKeyDown={(event) => { if (event.key === 'Escape') { setProductsOpen(false); event.currentTarget.querySelector('button')?.focus(); } }} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setProductsOpen(false); }}><button type="button" aria-expanded={productsOpen} aria-controls="products-panel" onClick={() => setProductsOpen(!productsOpen)}>Products <ChevronDown size={12}/></button>{productsOpen && <div id="products-panel" className="products-dropdown" onClick={() => setProductsOpen(false)}><span className="menu-label">EXPLORE HCJ ART</span><a href="https://theartregistry.com.au/" target="_blank" rel="noreferrer">Aboriginal Art | The Art Registry <span>↗</span></a><Link to="/photo-editing">Graphic Design <span>→</span></Link><Link to="/website">Web Design Services <span>→</span></Link><Link to="/apps-games">UI UX <span>→</span></Link><Link to="/books">Book by Harish <span>→</span></Link><Link to="/book-formatter">Book Formatting &amp; Editing <span>→</span></Link><Link to="/company-hcjartholdings">HCJ ART Holdings <span>→</span></Link></div>}</div>
         <Link to="/portfolio">Portfolio | Projects</Link><Link to="/website">Web Design</Link><Link to="/ai-project">AI Project</Link><Link to="/go-redirect-hcj-art-contact">Enquiries</Link>
       </nav>
       {ready && <button className="mobile-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>}
     </div>
     <nav aria-label="Services navigation" className="services-nav"><a href="https://theartregistry.com.au/" target="_blank" rel="noreferrer">Aboriginal Art | The Art Registry</a><Link to="/photo-editing">Graphic Design</Link><Link to="/website">Web Design Services</Link><Link to="/apps-games">UI UX</Link><Link to="/books">Book by Harish</Link><Link to="/book-formatter">Book Formatting &amp; Editing</Link></nav>
-    {open && <nav className="mobile-menu" aria-label="Mobile navigation" onClick={() => setOpen(false)}><Link to="/">Home</Link><Link to="/portfolio">Portfolio | Projects</Link><Link to="/website">Web Design</Link><Link to="/ai-project">AI Project</Link><Link to="/photo-editing">Graphic Design</Link><Link to="/apps-games">UI UX &amp; Games</Link><Link to="/books">Book by Harish</Link><Link to="/book-formatter">Book Formatting &amp; Editing</Link><Link to="/company-hcjartholdings">HCJ ART Holdings</Link><Link to="/go-redirect-hcj-art-contact">Enquiries</Link></nav>}
+    {open && <nav className="mobile-menu" aria-label="Mobile navigation" onClick={() => setOpen(false)}><Link to="/">Home</Link><Link to="/portfolio">Portfolio | Projects</Link><Link to="/website">Web Design</Link><Link to="/ai-project">AI Project</Link><span className="menu-label">PRODUCTS &amp; SERVICES</span><a href="https://theartregistry.com.au/" target="_blank" rel="noreferrer">Aboriginal Art | The Art Registry ↗</a><Link to="/photo-editing">Graphic Design</Link><Link to="/apps-games">UI UX &amp; Games</Link><Link to="/books">Book by Harish</Link><Link to="/book-formatter">Book Formatting &amp; Editing</Link><Link to="/company-hcjartholdings">HCJ ART Holdings</Link><Link to="/go-redirect-hcj-art-contact">Enquiries</Link></nav>}
   </header>;
 }
 export function SiteFooter() {

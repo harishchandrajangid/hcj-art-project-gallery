@@ -1,20 +1,37 @@
 import ReactMarkdown from 'react-markdown';
 import { Link } from '@tanstack/react-router';
+import { useRef } from 'react';
 
 export function pageHead(title: string, description: string) {
   return { meta: [{ title: `${title} - HCJ ART Services` }, { name: 'description', content: description }, { property: 'og:title', content: `${title} - HCJ ART Services` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] };
 }
-export function ContentPage({ title, content, className = '' }: { title: string; content: string; className?: string }) {
-  return <main id="content" className={`content-page ${className}`}><div className="page-label"><Link to="/">Home</Link><span>/</span><span>{title}</span></div><article className="original-content"><ReactMarkdown components={{
-    img: ({src,alt}) => <img src={src} alt={alt || title} loading="lazy" width="1200" height="800" />,
+
+function MarkdownBlock({ content, title, priority = false }: { content: string; title: string; priority?: boolean }) {
+  let imageIndex = 0;
+  const dialog = useRef<HTMLDialogElement>(null);
+  const selectedImage = useRef<HTMLImageElement>(null);
+  // Consecutive images share a gallery, while the original Markdown remains untouched.
+  const grouped = content.replace(/(!\[[^\]]*\]\([^)]+\))\n\s*\n(?=!\[)/g, '$1\n');
+  return <><ReactMarkdown components={{
+    img: ({src,alt}) => <button className="image-preview" type="button" aria-label={`Enlarge ${alt || title + ' image'}`} onClick={(event) => { event.preventDefault(); event.stopPropagation(); if (selectedImage.current && src) { selectedImage.current.src = src; selectedImage.current.alt = alt || title; dialog.current?.showModal(); } }}><img src={src} alt={alt || title} loading={priority && imageIndex === 0 ? "eager" : "lazy"} fetchPriority={priority && imageIndex++ === 0 ? "high" : "auto"} width="1200" height="800"/><span>View image ↗</span></button>,
+    p: ({ children }) => <div className="markdown-paragraph">{children}</div>,
     a: ({href,children}) => {
       if(href?.startsWith('https://hcjart.com/')) {
         const path = new URL(href).pathname.replace(/\/$/, '') || '/';
+        if(path === '/') return <Link to="/">{children}</Link>;
         if(path === '/books') return <Link to="/books">{children}</Link>;
         if(path === '/book-formatter') return <Link to="/book-formatter">{children}</Link>;
         if(path === '/go-redirect-hcj-art-contact') return <Link to="/go-redirect-hcj-art-contact">{children}</Link>;
       }
       return <a href={href} target="_blank" rel="noreferrer">{children}</a>;
     }
-  }}>{content}</ReactMarkdown></article></main>;
+  }}>{grouped}</ReactMarkdown><dialog ref={dialog} className="image-dialog" aria-label="Image preview" onClick={(event) => { if (event.target === event.currentTarget) dialog.current?.close(); }}><button type="button" aria-label="Close image preview" className="dialog-close" onClick={() => dialog.current?.close()}>✕</button><img ref={selectedImage} alt="" width="1200" height="800"/></dialog></>;
+}
+
+export function ContentPage({ title, content, className = '' }: { title: string; content: string; className?: string }) {
+  const bookCards = className === 'book-formatter';
+  const sections = bookCards
+    ? content.split(/(?<=\[View Book\]\([^\n]+\))\s*\n/).filter((section) => section.trim())
+    : content.split(className === 'books' ? /(?=^### )/m : /(?=^## )/m).filter((section) => section.trim());
+  return <main id="content" className={`content-page ${className}`}><div className="page-label"><Link to="/">Home</Link><span>/</span><span>{title}</span></div><header className="page-intro"><span className="eyebrow">HCJ ART · DESIGNED WITH PURPOSE</span><h1>{title}</h1></header><article className="original-content section-grid">{sections.map((section, index) => <section className={`content-panel ${index === 0 ? 'lead-panel' : ''} ${section.length > 1600 ? 'wide-panel' : ''}`} key={index}><MarkdownBlock content={section} title={title} priority={index === 0}/></section>)}</article><section className="page-cta"><h2>Let’s create<br/><span>something remarkable.</span></h2><Link className="primary-button" to="/go-redirect-hcj-art-contact">Get in touch ↗</Link></section></main>;
 }
