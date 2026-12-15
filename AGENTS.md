@@ -39,3 +39,5 @@ use the editor.
 
 - Render the enquiry world map from finite Natural Earth geometry with library-managed wheel/pinch zoom and pan; do not imply selected countries are office locations.
 - Scroll reveals use IntersectionObserver after hydration, leave content visible without JavaScript, and respect reduced motion.
+
+- Keep the signature homepage artwork as a high-priority absolute image behind the copy; share frosted-glass CSS tokens across surfaces with an opaque fallback for browsers without backdrop filtering.
