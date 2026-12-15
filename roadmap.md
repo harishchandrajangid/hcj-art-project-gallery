@@ -1,5 +1,4 @@
 # Current work
-- [x] Replace blue-purple styling with grass-green artwork, green gradients, and Alice text throughout.
-- [x] Reformat Web Design into consistent lead, performance, framework, hosting, and funding sections.
-- [x] Add and verify Netlify's official TanStack Start deployment setup.
+- [x] Apply pure white backgrounds, Alice text, and the supplied green-yellow gradient; remove glass effects.
+- [x] Bundle images and Alice for Netlify, and verify the external deployment output.
 - Contact form intentionally omitted at the user’s request.

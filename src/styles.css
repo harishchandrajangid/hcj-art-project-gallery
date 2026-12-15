@@ -30,37 +30,32 @@
   --foreground: oklch(0.25 0.035 155);
   --primary: oklch(0.43 0.13 150);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.97 0.025 135);
+  --secondary: #fff;
   --muted: oklch(0.94 0.035 140);
   --muted-foreground: oklch(0.43 0.035 155);
   --accent: oklch(0.72 0.17 130);
   --border: oklch(0.88 0.03 145);
-  --surface: oklch(0.985 0.012 140);
-  --surface-light: oklch(0.98 0.018 135);
+  --surface: #fff;
+  --surface-light: #fff;
   --map-land: oklch(0.84 0.08 140);
   --glow: oklch(0.72 0.16 130);
   --heading-dark: oklch(0.35 0.11 155);
   --heading-light: oklch(0.64 0.17 130);
-  --gradient-heading: linear-gradient(105deg, var(--heading-dark) 0%, var(--heading-light) 52%, var(--primary) 100%);
-  --gradient-panel: linear-gradient(145deg, var(--secondary), var(--background) 75%);
+  --gradient-heading: linear-gradient(135deg, #1cf22b, #f4ce10);
+  --gradient-panel: var(--background);
   --shadow-elegant: 0 24px 80px color-mix(in oklab, var(--foreground) 8%, transparent);
-  --glass-surface: color-mix(in oklab, var(--background) 58%, transparent);
-  --glass-solid: color-mix(in oklab, var(--background) 94%, var(--secondary));
-  --glass-edge: color-mix(in oklab, var(--background) 88%, var(--border));
-  --glass-shadow: 0 18px 48px color-mix(in oklab, var(--primary) 10%, transparent), inset 0 2px 1px var(--background), inset 1px 0 1px var(--background), inset 0 -2px 4px color-mix(in oklab, var(--primary) 10%, transparent);
-  --glass-wash: radial-gradient(ellipse at 10% 10%, color-mix(in oklab, var(--primary) 8%, transparent), transparent 55%), radial-gradient(ellipse at 90% 65%, color-mix(in oklab, var(--accent) 7%, transparent), transparent 60%);
   --radius: 1.5rem;
   --font-sans: 'Alice', 'Times New Roman', Georgia, serif;
 }
 * { box-sizing: border-box; border-color: var(--border); }
 html { scroll-behavior: smooth; scroll-padding-top: 150px; }
-body { margin: 0; background: var(--glass-wash), var(--background); background-attachment: fixed; color: var(--foreground); font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 5px; }
 img { max-width: 100%; }
 ::selection { background: var(--primary); color: var(--primary-foreground); }
-.site-header { width: 100%; position: sticky; top: 0; z-index: 30; background: var(--glass-solid); border-bottom: 1px solid var(--border); }
+.site-header { width: 100%; position: sticky; top: 0; z-index: 30; background: var(--background); border-bottom: 1px solid var(--border); }
 .header-main { max-width: 1160px; padding: 0 55px; margin: auto; height: 76px; display: grid; grid-template-columns: 180px 1fr; align-items: center; }
 .site-logo { justify-self: start; line-height: 0; }
 .site-logo img { object-fit: contain; width: 90px; height: 42px; }
@@ -84,7 +79,7 @@ img { max-width: 100%; }
 .skip-link { position: absolute; left: 20px; top: -80px; padding: 12px; background: var(--secondary); z-index: 50; }
 .skip-link:focus { top: 10px; }
 .home-intro { width: 100%; position: relative; isolation: isolate; min-height: 720px; display: grid; place-items: center; padding: 85px 40px 100px; overflow: hidden; background: var(--background); }
-.home-intro::before { content: ''; position: absolute; inset: 0; z-index: -1; background: color-mix(in oklab, var(--heading-light) 30%, transparent); mix-blend-mode: color; pointer-events: none; }
+.home-intro::before { content: none; }
 .home-intro::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in oklab, var(--background) 55%, transparent), color-mix(in oklab, var(--background) 48%, transparent) 48%, transparent 80%, var(--background)); pointer-events: none; }
 .home-landscape { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: saturate(1.3); }
 .intro-copy { width: 100%; max-width: 960px; margin: 0 auto; padding: 50px 45px; text-align: center; border: 0; background: transparent; box-shadow: none; }
@@ -202,14 +197,14 @@ img { max-width: 100%; }
 .image-preview:hover img { transform: scale(1.04); }
 .image-preview span { display: block; font-size: 10px; text-align: right; color: var(--primary); margin-top: 10px; }
 .image-dialog { width: min(1000px, 90vw); max-height: 90vh; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 45px 20px 20px; box-shadow: var(--shadow-elegant); }
-.image-dialog::backdrop { background: color-mix(in oklab, var(--background) 90%, transparent); backdrop-filter: blur(12px); }
+.image-dialog::backdrop { background: color-mix(in oklab, var(--background) 90%, transparent); }
 .image-dialog img { width: 100%; max-height: 75vh; height: auto; object-fit: contain; }
 .dialog-close { position: absolute; right: 15px; top: 10px; background: var(--muted); border: 0; color: var(--foreground); border-radius: 50%; width: 30px; height: 30px; }
 .books .lead-panel { grid-column: auto; }
 .books .section-grid > .content-panel:first-child { grid-column: 1 / -1; }
 .book-formatter .content-panel { display: flex; flex-direction: column; }
 .ai-project .section-grid, .graphics .section-grid { grid-template-columns: 1fr; }
-.ai-project .content-panel { padding: 60px; background: radial-gradient(ellipse at 90% 20%, color-mix(in oklab, var(--accent) 25%, transparent), transparent 65%), var(--surface); }
+.ai-project .content-panel { padding: 60px; background: var(--background); }
 .enquiries { text-align: center; padding-top: 110px; }
 .enquiries h1 { font-size: 65px; letter-spacing: -3px; font-weight: 500; background: var(--gradient-heading); background-clip: text; color: transparent; }
 .enquiries p { font-size: 18px; color: var(--muted-foreground); }
@@ -309,42 +304,23 @@ img { max-width: 100%; }
 .reveal-pending { opacity: 0; translate: 0 28px; }
 @media (prefers-reduced-motion: reduce) { .reveal-pending { opacity: 1; translate: none; } }
 
-/* Shared frozen-glass surfaces preserve the original layouts and white theme. */
+/* Solid white surfaces and simple controls, without glass effects. */
 :is(.service-card, .content-panel, .project-card, .home-book, .page-cta, .benefits-grid > div, .logo-grid > div, .world-map, .image-dialog, .products-dropdown, .mobile-menu) {
-  background: var(--glass-wash), var(--glass-solid);
-  border: 1px solid var(--glass-edge);
-  box-shadow: var(--glass-shadow);
+  background: var(--background);
+  border: 1px solid var(--border);
+  box-shadow: none;
 }
-:is(.outline-button, .map-controls button) { background: var(--glass-solid); box-shadow: inset 0 1px 0 var(--background); }
-.primary-button { background: linear-gradient(145deg, color-mix(in oklab, var(--primary) 85%, var(--background)), var(--primary)); border: 1px solid color-mix(in oklab, var(--primary) 75%, var(--background)); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--background) 35%, transparent), 0 6px 20px color-mix(in oklab, var(--primary) 12%, transparent); }
-.text-button { padding: 14px 18px; border-radius: 28px; background: var(--glass-solid); border: 1px solid var(--glass-edge); }
-@supports (backdrop-filter: blur(1px)) {
-  .site-header { background: color-mix(in oklab, var(--background) 84%, transparent); backdrop-filter: blur(24px) saturate(145%); }
-  :is(.service-card, .content-panel, .project-card, .home-book, .page-cta, .benefits-grid > div, .logo-grid > div, .world-map, .image-dialog, .products-dropdown, .mobile-menu) { background: var(--glass-wash), var(--glass-surface); backdrop-filter: blur(24px) saturate(135%); }
-  .intro-copy { background: transparent; backdrop-filter: none; }
+:is(.outline-button, .text-button, .map-controls button, .mobile-toggle, .dialog-close, .image-preview) {
+  background: var(--background);
+  border: 1px solid var(--border);
+  box-shadow: none;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.service-card, .content-panel, .project-card, .home-book, .page-cta):hover { box-shadow: var(--glass-shadow), 0 22px 55px color-mix(in oklab, var(--accent) 9%, transparent); }
-}
-@media (max-width: 760px) { .desktop-nav { display: none; } .intro-copy h1 { font-size: clamp(34px, 7vw, 52px); } .intro-actions { gap: 14px; } }
-
-/* Liquid-glass controls: translucent lenses with bright rims and soft refraction. */
-:is(.primary-button, .outline-button, .text-button, .map-controls button, .mobile-toggle, .dialog-close, .image-preview) {
-  border: 1px solid var(--glass-edge);
-  box-shadow: var(--glass-shadow);
-  background: var(--glass-solid);
-  color: var(--primary);
-  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
-}
-.primary-button { background: linear-gradient(145deg, color-mix(in oklab, var(--primary) 72%, var(--background)), var(--primary)); color: var(--primary-foreground); border-color: color-mix(in oklab, var(--background) 55%, var(--primary)); box-shadow: inset 0 2px 1px color-mix(in oklab, var(--background) 55%, transparent), inset 0 -3px 6px color-mix(in oklab, var(--foreground) 12%, transparent), 0 12px 32px color-mix(in oklab, var(--primary) 18%, transparent); }
-@supports (backdrop-filter: blur(1px)) {
-  :is(.outline-button, .text-button, .map-controls button, .mobile-toggle, .dialog-close, .image-preview) { background: var(--glass-surface); backdrop-filter: blur(20px) saturate(160%); }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :is(.primary-button, .outline-button, .text-button, .map-controls button, .image-preview):hover { transform: translateY(-3px); box-shadow: var(--glass-shadow), 0 8px 25px color-mix(in oklab, var(--primary) 15%, transparent); }
-}
-.intro-copy { background: transparent; border: 0; box-shadow: none; backdrop-filter: none; }
+.primary-button { background: var(--primary); color: var(--primary-foreground); box-shadow: none; }
+.text-button { padding: 14px 18px; border-radius: 28px; }
+.book-title, .project-visual, .project-card:nth-child(3n + 2) .project-visual, .project-card:nth-child(3n) .project-visual { background: var(--background); }
+.intro-copy { background: transparent; border: 0; box-shadow: none; }
 .intro-copy p { color: var(--foreground); }
+@media (max-width: 760px) { .desktop-nav { display: none; } .intro-copy h1 { font-size: clamp(34px, 7vw, 52px); } .intro-actions { gap: 14px; } }
 
 /* Alice typography and light-to-dark grass-green headline treatment. */
 :is(.intro-copy h1, .page-intro h1, .purpose-section h2, .service-card h2, .innovation-section h2, .home-book h2, .section-heading h2, .original-content h1, .original-content h2, .portfolio-note h2, .page-cta h2, .enquiries h1, .world-section h2) {
@@ -360,7 +336,7 @@ img { max-width: 100%; }
 .website-lead > .markdown-paragraph:has(.image-preview) { grid-column: 2; grid-row: 1 / 6; align-self: stretch; margin: 0; display: block; }
 .website-lead .image-preview { height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 20px; }
 .website-lead .image-preview img { aspect-ratio: auto; max-height: 430px; object-fit: contain; }
-.website-lead .markdown-paragraph > a[href*="go-redirect-hcj-art-contact"] { display: inline-flex; padding: 12px 20px; border: 1px solid var(--glass-edge); border-radius: 24px; background: var(--glass-solid); color: var(--primary); text-decoration: none; box-shadow: inset 0 1px 0 var(--background); }
+.website-lead .markdown-paragraph > a[href*="go-redirect-hcj-art-contact"] { display: inline-flex; padding: 12px 20px; border: 1px solid var(--border); border-radius: 24px; background: var(--background); color: var(--primary); text-decoration: none; box-shadow: none; }
 .website-performance, .website-frameworks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .website-performance .content-panel, .website-frameworks .content-panel, .hosting-grid .content-panel { height: 100%; }
 .website-performance .content-panel:first-child h3 { font-size: 44px; margin: 28px 0 0; background: var(--gradient-heading); background-clip: text; color: transparent; }
@@ -375,7 +351,7 @@ img { max-width: 100%; }
 .website-hosting-intro h2 { font-size: 38px; }
 .hosting-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .hosting-grid .content-panel { display: flex; flex-direction: column; }
-.hosting-grid .content-panel:nth-child(2) { border-color: color-mix(in oklab, var(--primary) 50%, var(--glass-edge)); }
+.hosting-grid .content-panel:nth-child(2) { border-color: color-mix(in oklab, var(--primary) 50%, var(--border)); }
 .hosting-grid h2 { font-size: 27px; }
 .website-funding { padding: 50px; }
 .website-funding .markdown-paragraph, .website-funding ul, .website-funding ol { max-width: 85ch; }
