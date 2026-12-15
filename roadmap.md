@@ -1,5 +1,5 @@
 # Current work
-- [x] Redesign the site with a polished dark gradient theme and subtle interactions.
-- [x] Present portfolio projects as cards and restructure service and product pages into grouped sections.
-- [x] Restore the original Products links and check desktop and phone interactions.
+- [x] Switch to a white theme and restore the original homepage heading with centered artwork.
+- [x] Add email and an interactive world map to Enquiries.
+- [x] Add subtle scroll reveals and check desktop and phone interactions.
 - Contact form intentionally omitted at the user’s request.

@@ -32,7 +32,10 @@ use the editor.
 ## Project conventions
 - Keep finite migrated copy in `src/content` as original Markdown; ContentPage groups service/product content into panels and PortfolioPage renders project cards, preserving source wording with purpose-built layouts.
 - Shared site navigation and footer render around the root Outlet so all migrated pages stay consistent.
-- Preserve original public media with Lovable Asset pointers; use semantic color tokens in styles.css for the dark gradient design.
+- Preserve original public media with Lovable Asset pointers; use semantic color tokens in styles.css for the white theme and gradient accents.
 - Keep a dedicated file route for each original public page to preserve navigation and shareable URLs.
 
 - Keep image expansion in native dialogs and menu expansion in explicit button state, with keyboard dismissal and reduced-motion styling, so interactions remain accessible without extra dependencies.
+
+- Render the enquiry world map from finite Natural Earth geometry with library-managed wheel/pinch zoom and pan; do not imply selected countries are office locations.
+- Scroll reveals use IntersectionObserver after hydration, leave content visible without JavaScript, and respect reduced motion.

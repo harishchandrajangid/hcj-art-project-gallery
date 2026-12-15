@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { ScrollReveals } from "../components/scroll-reveals";
 import { SiteHeader, SiteFooter } from "../components/site-navigation";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -127,6 +128,7 @@ function RootComponent() {
       <SiteHeader />
       <Outlet />
       <SiteFooter />
+      <ScrollReveals />
     </QueryClientProvider>
   );
 }
