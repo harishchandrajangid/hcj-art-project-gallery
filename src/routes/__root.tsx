@@ -4,7 +4,6 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
-  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -15,9 +14,6 @@ import appCss from "../styles.css?url";
 import { ScrollReveals } from "../components/scroll-reveals";
 import { SiteHeader, SiteFooter } from "../components/site-navigation";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import terraces from "../assets/terraced-fields.jpg.asset.json";
-import woodland from "../assets/woodland-fields.jpg.asset.json";
-import diagonal from "../assets/diagonal-fields.jpg.asset.json";
 
 function NotFoundComponent() {
   return (
@@ -125,18 +121,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const background = pathname === "/" || pathname === "/portfolio"
-    ? { asset: terraces, height: 1439 }
-    : pathname === "/website" || pathname === "/photo-editing"
-      ? { asset: woodland, height: 1078 }
-      : { asset: diagonal, height: 1080 };
 
   return (
     <QueryClientProvider client={queryClient}>
-      {pathname !== "/" && <div className="site-landscape" aria-hidden="true">
-        <img src={background.asset.url} alt="" width="1920" height={background.height} fetchPriority="high" />
-      </div>}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SiteHeader />
       <Outlet />

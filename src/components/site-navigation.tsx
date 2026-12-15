@@ -1,15 +1,14 @@
-import { Link, useRouterState } from '@tanstack/react-router';
+import { Link } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { ChevronDown, Menu, X, Instagram, Linkedin } from 'lucide-react';
 import logo from '../assets/hcj-logo.png.asset.json';
 
 export function SiteHeader() {
-  const isHome = useRouterState({ select: (state) => state.location.pathname === '/' });
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   useEffect(() => setReady(true), []);
-  return <header className={`site-header${isHome ? ' home-header' : ''}`}>
+  return <header className="site-header">
     <a className="skip-link" href="#content">Skip to content</a>
     <div className="header-main">
       <Link to="/" aria-label="HCJ ART home" className="site-logo"><img src={logo.url} width="90" height="42" alt="HCJ ART" /></Link>
