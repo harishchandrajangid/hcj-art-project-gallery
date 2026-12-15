@@ -38,10 +38,13 @@ use the editor.
 - Keep image expansion in native dialogs and menu expansion in explicit button state, with keyboard dismissal and reduced-motion styling, so interactions remain accessible without extra dependencies.
 
 - Render the enquiry world map from finite Natural Earth geometry with library-managed wheel/pinch zoom and pan; do not imply selected countries are office locations.
-- Scroll reveals use IntersectionObserver after hydration, leave content visible without JavaScript, and respect reduced motion.
+- Scroll reveals use IntersectionObserver and Web Animations without mutating React-owned attributes, keeping hydration stable, content visible without JavaScript, and reduced motion respected.
 
 - Keep the selected homepage photo as a high-priority absolute image behind transparent copy; share glass CSS tokens across surfaces with an opaque fallback for browsers without backdrop filtering.
 - Animate navigation glass lenses with CSS pseudo-elements, not item dimensions, to avoid layout shifts; support focus, active pages, expanded Products and reduced motion.
 - Use uploaded landscape asset images as fixed decorative subpage backdrops with a light readability veil; keep the editorial homepage photo separate and select backgrounds deterministically from the route.
 - Scope photographic homepage styling under agriculture-home and the transparent original header under home-header, so subpage layouts stay unchanged.
 - Use clear-glass refraction tokens over landscape backdrops; animate control reflections only during interaction and disable motion for reduced-motion users, keeping text stable and readable.
+
+- Use PageBanner for all subpage introductions so white oversized title banners and their Explore more anchors stay consistent.
+- Screenshot-matched homepage sections use reference-* classes and Alice typography; lime/dark circular-arrow buttons supersede older glass controls where the reference specifies them.

@@ -1,4 +1,7 @@
 # Current work
+- [x] Match homepage screenshot layouts and lime/dark circular-arrow buttons using only Alice.
+- [x] Apply the white Outgrid-style opening banner across subpages without changing their content or enquiry features.
+- [x] Verify all pages, menus, scroll links and desktop/phone layouts.
 - [x] Restyle the homepage after the supplied Outgrid reference, using the favourite photo and original transparent header; check desktop and phone.
 - [x] Replace the pearl backdrop with the three uploaded landscape photos and verify glass readability on desktop and phone.
 - [x] Strengthen clear glass against a pearl-grey backdrop and verify moving button reflections on desktop and phone.
