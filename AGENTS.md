@@ -41,3 +41,4 @@ use the editor.
 - Scroll reveals use IntersectionObserver after hydration, leave content visible without JavaScript, and respect reduced motion.
 
 - Keep the signature homepage artwork as a high-priority absolute image behind the copy; share frosted-glass CSS tokens across surfaces with an opaque fallback for browsers without backdrop filtering.
+- Animate navigation glass lenses with CSS pseudo-elements, not item dimensions, to avoid layout shifts; support focus, active pages, expanded Products and reduced motion.
