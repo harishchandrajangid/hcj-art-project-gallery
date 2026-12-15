@@ -1,4 +1,5 @@
 # Current work
+- [x] Replace the pearl backdrop with the three uploaded landscape photos and verify glass readability on desktop and phone.
 - [x] Strengthen clear glass against a pearl-grey backdrop and verify moving button reflections on desktop and phone.
 - [x] Place the signature homepage artwork behind the heading.
 - [x] Restore the original two-row header styling.
