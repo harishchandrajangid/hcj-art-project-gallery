@@ -40,7 +40,7 @@ use the editor.
 - Render the enquiry world map from finite Natural Earth geometry with library-managed wheel/pinch zoom and pan; do not imply selected countries are office locations.
 - Scroll reveals use IntersectionObserver after hydration, leave content visible without JavaScript, and respect reduced motion.
 
-- Keep the signature homepage artwork as a high-priority absolute image behind the copy; use solid white surfaces without glass effects.
+- Keep the selected landscape as a high-priority absolute homepage image and shared site background; glass surfaces use semantic translucent tokens with an opaque fallback, while headline copy stays transparent.
 - Load the Netlify adapter only when `NETLIFY=true` and disable Lovable's Nitro target there, so Netlify publishes `dist/client` without changing Lovable's deployment runtime.
 
 - Netlify builds bundle the finite original public media into the asset-pointer paths so images and Alice do not depend on Lovable-only infrastructure at runtime.

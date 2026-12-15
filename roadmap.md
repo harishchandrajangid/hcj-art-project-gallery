@@ -1,4 +1,4 @@
 # Current work
-- [x] Apply pure white backgrounds, Alice text, and the supplied green-yellow gradient; remove glass effects.
-- [x] Bundle images and Alice for Netlify, and verify the external deployment output.
+- [x] Apply the supplied landscape, dark-green headings, and clear glass surfaces while retaining Alice.
+- [x] Verify desktop and phone appearance and include the new landscape in Netlify media packaging.
 - Contact form intentionally omitted at the user’s request.
