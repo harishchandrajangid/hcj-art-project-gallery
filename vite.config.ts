@@ -9,7 +9,14 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Netlify supplies NETLIFY=true during its builds; Lovable keeps its own Nitro target.
+// Load Netlify's adapter only there because its platform shim is not used by Lovable.
+const isNetlify = Boolean(process.env["NETLIFY"]);
+const netlifyPlugins = isNetlify ? (await import("@netlify/vite-plugin-tanstack-start")).default() : [];
+
 export default defineConfig({
+  nitro: !isNetlify,
+  vite: { plugins: netlifyPlugins },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

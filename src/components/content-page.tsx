@@ -6,7 +6,7 @@ export function pageHead(title: string, description: string) {
   return { meta: [{ title: `${title} - HCJ ART Services` }, { name: 'description', content: description }, { property: 'og:title', content: `${title} - HCJ ART Services` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] };
 }
 
-function MarkdownBlock({ content, title, priority = false }: { content: string; title: string; priority?: boolean }) {
+export function MarkdownBlock({ content, title, priority = false }: { content: string; title: string; priority?: boolean }) {
   let imageIndex = 0;
   const dialog = useRef<HTMLDialogElement>(null);
   const selectedImage = useRef<HTMLImageElement>(null);

@@ -1,7 +1,5 @@
 # Current work
-- [x] Place the signature homepage artwork behind the heading.
-- [x] Restore the original two-row header styling.
-- [x] Apply liquid-glass buttons and boxes site-wide, keep the headline transparent, and check desktop and phone views.
-- [x] Add email and an interactive world map to Enquiries.
-- [x] Add subtle scroll reveals and check desktop and phone interactions.
+- [x] Replace blue-purple styling with grass-green artwork, green gradients, and Alice text throughout.
+- [x] Reformat Web Design into consistent lead, performance, framework, hosting, and funding sections.
+- [x] Add and verify Netlify's official TanStack Start deployment setup.
 - Contact form intentionally omitted at the user’s request.

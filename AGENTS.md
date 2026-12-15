@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project conventions
-- Keep finite migrated copy in `src/content` as original Markdown; ContentPage groups service/product content into panels and PortfolioPage renders project cards, preserving source wording with purpose-built layouts.
+- Keep finite migrated copy in `src/content` as original Markdown; ContentPage groups service/product content into panels, WebsitePage organizes Web Design into purposeful sections, and PortfolioPage renders project cards, preserving source wording with purpose-built layouts.
 - Shared site navigation and footer render around the root Outlet so all migrated pages stay consistent.
 - Preserve original public media with Lovable Asset pointers; use semantic color tokens in styles.css for the white theme and gradient accents.
 - Keep a dedicated file route for each original public page to preserve navigation and shareable URLs.
@@ -41,3 +41,4 @@ use the editor.
 - Scroll reveals use IntersectionObserver after hydration, leave content visible without JavaScript, and respect reduced motion.
 
 - Keep the signature homepage artwork as a high-priority absolute image behind the copy; share frosted-glass CSS tokens across surfaces with an opaque fallback for browsers without backdrop filtering.
+- Load the Netlify adapter only when `NETLIFY=true` and disable Lovable's Nitro target there, so Netlify publishes `dist/client` without changing Lovable's deployment runtime.
