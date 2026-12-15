@@ -1,0 +1,40 @@
+{
+  "source": "https://hcjart.com",
+  "capabilities": [
+    {
+      "capability": "Public content pages and navigation",
+      "source": "Published WordPress site",
+      "outcome": "Recreate in Lovable",
+      "status": "verified",
+      "next_action": "None; all ten routes checked in desktop and mobile browser"
+    },
+    {
+      "capability": "Original images and logo",
+      "source": "WordPress uploads",
+      "outcome": "Copy to Lovable Assets",
+      "status": "verified",
+      "next_action": "None; 47 original media files plus logo, homepage artwork and original font preserved"
+    },
+    {
+      "capability": "Contact form",
+      "source": "Contact Form 7",
+      "outcome": "Omitted at user request",
+      "status": "accepted",
+      "next_action": "None for now"
+    },
+    {
+      "capability": "External client websites, Amazon and policies",
+      "source": "Public links",
+      "outcome": "Preserve external destinations",
+      "status": "preserved",
+      "next_action": "External destinations preserved; their availability was not tested"
+    },
+    {
+      "capability": "Domain cutover",
+      "source": "hcjart.com",
+      "outcome": "Keep existing site unchanged",
+      "status": "pending",
+      "next_action": "Publish and connect domain when user is ready"
+    }
+  ]
+}

@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiProjectRouteImport } from './routes/ai-project'
+import { Route as AppsGamesRouteImport } from './routes/apps-games'
+import { Route as BookFormatterRouteImport } from './routes/book-formatter'
+import { Route as BooksRouteImport } from './routes/books'
+import { Route as CompanyHcjartholdingsRouteImport } from './routes/company-hcjartholdings'
+import { Route as GoRedirectHcjArtContactRouteImport } from './routes/go-redirect-hcj-art-contact'
+import { Route as PhotoEditingRouteImport } from './routes/photo-editing'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as WebsiteRouteImport } from './routes/website'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiProjectRoute = AiProjectRouteImport.update({
+  id: '/ai-project',
+  path: '/ai-project',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppsGamesRoute = AppsGamesRouteImport.update({
+  id: '/apps-games',
+  path: '/apps-games',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookFormatterRoute = BookFormatterRouteImport.update({
+  id: '/book-formatter',
+  path: '/book-formatter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BooksRoute = BooksRouteImport.update({
+  id: '/books',
+  path: '/books',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanyHcjartholdingsRoute = CompanyHcjartholdingsRouteImport.update({
+  id: '/company-hcjartholdings',
+  path: '/company-hcjartholdings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GoRedirectHcjArtContactRoute = GoRedirectHcjArtContactRouteImport.update({
+  id: '/go-redirect-hcj-art-contact',
+  path: '/go-redirect-hcj-art-contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhotoEditingRoute = PhotoEditingRouteImport.update({
+  id: '/photo-editing',
+  path: '/photo-editing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebsiteRoute = WebsiteRouteImport.update({
+  id: '/website',
+  path: '/website',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-project': typeof AiProjectRoute
+  '/apps-games': typeof AppsGamesRoute
+  '/book-formatter': typeof BookFormatterRoute
+  '/books': typeof BooksRoute
+  '/company-hcjartholdings': typeof CompanyHcjartholdingsRoute
+  '/go-redirect-hcj-art-contact': typeof GoRedirectHcjArtContactRoute
+  '/photo-editing': typeof PhotoEditingRoute
+  '/portfolio': typeof PortfolioRoute
+  '/website': typeof WebsiteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-project': typeof AiProjectRoute
+  '/apps-games': typeof AppsGamesRoute
+  '/book-formatter': typeof BookFormatterRoute
+  '/books': typeof BooksRoute
+  '/company-hcjartholdings': typeof CompanyHcjartholdingsRoute
+  '/go-redirect-hcj-art-contact': typeof GoRedirectHcjArtContactRoute
+  '/photo-editing': typeof PhotoEditingRoute
+  '/portfolio': typeof PortfolioRoute
+  '/website': typeof WebsiteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-project': typeof AiProjectRoute
+  '/apps-games': typeof AppsGamesRoute
+  '/book-formatter': typeof BookFormatterRoute
+  '/books': typeof BooksRoute
+  '/company-hcjartholdings': typeof CompanyHcjartholdingsRoute
+  '/go-redirect-hcj-art-contact': typeof GoRedirectHcjArtContactRoute
+  '/photo-editing': typeof PhotoEditingRoute
+  '/portfolio': typeof PortfolioRoute
+  '/website': typeof WebsiteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/ai-project'
+    | '/apps-games'
+    | '/book-formatter'
+    | '/books'
+    | '/company-hcjartholdings'
+    | '/go-redirect-hcj-art-contact'
+    | '/photo-editing'
+    | '/portfolio'
+    | '/website'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/ai-project'
+    | '/apps-games'
+    | '/book-formatter'
+    | '/books'
+    | '/company-hcjartholdings'
+    | '/go-redirect-hcj-art-contact'
+    | '/photo-editing'
+    | '/portfolio'
+    | '/website'
+  id:
+    | '__root__'
+    | '/'
+    | '/ai-project'
+    | '/apps-games'
+    | '/book-formatter'
+    | '/books'
+    | '/company-hcjartholdings'
+    | '/go-redirect-hcj-art-contact'
+    | '/photo-editing'
+    | '/portfolio'
+    | '/website'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiProjectRoute: typeof AiProjectRoute
+  AppsGamesRoute: typeof AppsGamesRoute
+  BookFormatterRoute: typeof BookFormatterRoute
+  BooksRoute: typeof BooksRoute
+  CompanyHcjartholdingsRoute: typeof CompanyHcjartholdingsRoute
+  GoRedirectHcjArtContactRoute: typeof GoRedirectHcjArtContactRoute
+  PhotoEditingRoute: typeof PhotoEditingRoute
+  PortfolioRoute: typeof PortfolioRoute
+  WebsiteRoute: typeof WebsiteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-project': {
+      id: '/ai-project'
+      path: '/ai-project'
+      fullPath: '/ai-project'
+      preLoaderRoute: typeof AiProjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apps-games': {
+      id: '/apps-games'
+      path: '/apps-games'
+      fullPath: '/apps-games'
+      preLoaderRoute: typeof AppsGamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book-formatter': {
+      id: '/book-formatter'
+      path: '/book-formatter'
+      fullPath: '/book-formatter'
+      preLoaderRoute: typeof BookFormatterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/books': {
+      id: '/books'
+      path: '/books'
+      fullPath: '/books'
+      preLoaderRoute: typeof BooksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company-hcjartholdings': {
+      id: '/company-hcjartholdings'
+      path: '/company-hcjartholdings'
+      fullPath: '/company-hcjartholdings'
+      preLoaderRoute: typeof CompanyHcjartholdingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/go-redirect-hcj-art-contact': {
+      id: '/go-redirect-hcj-art-contact'
+      path: '/go-redirect-hcj-art-contact'
+      fullPath: '/go-redirect-hcj-art-contact'
+      preLoaderRoute: typeof GoRedirectHcjArtContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/photo-editing': {
+      id: '/photo-editing'
+      path: '/photo-editing'
+      fullPath: '/photo-editing'
+      preLoaderRoute: typeof PhotoEditingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/website': {
+      id: '/website'
+      path: '/website'
+      fullPath: '/website'
+      preLoaderRoute: typeof WebsiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiProjectRoute: AiProjectRoute,
+  AppsGamesRoute: AppsGamesRoute,
+  BookFormatterRoute: BookFormatterRoute,
+  BooksRoute: BooksRoute,
+  CompanyHcjartholdingsRoute: CompanyHcjartholdingsRoute,
+  GoRedirectHcjArtContactRoute: GoRedirectHcjArtContactRoute,
+  PhotoEditingRoute: PhotoEditingRoute,
+  PortfolioRoute: PortfolioRoute,
+  WebsiteRoute: WebsiteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

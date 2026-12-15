@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project conventions
+- Keep the finite migrated HCJ ART pages in `src/content` as original Markdown and render them with the shared ContentPage; this preserves source copy without duplicating layouts.
+- Shared site navigation and footer render around the root Outlet so all migrated pages stay consistent.
+- Preserve original public media with Lovable Asset pointers; use semantic color tokens in styles.css for the close-match design.
+- Keep a dedicated file route for each original public page to preserve navigation and shareable URLs.

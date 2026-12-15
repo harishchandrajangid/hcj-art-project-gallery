@@ -1,0 +1,32 @@
+import { Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { ChevronDown, Menu, X, Instagram, Linkedin } from 'lucide-react';
+import logo from '../assets/hcj-logo.png.asset.json';
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  return <header className="site-header">
+    <a className="skip-link" href="#content">Skip to content</a>
+    <div className="header-main">
+      <Link to="/" aria-label="HCJ ART home" className="site-logo"><img src={logo.url} width="90" height="42" alt="HCJ ART" /></Link>
+      <nav aria-label="Main navigation" className="desktop-nav">
+        <Link to="/" activeProps={{ className: 'active' }} activeOptions={{ exact: true }}>Home</Link>
+        <div className="products-menu"><button type="button">Products <ChevronDown size={12}/></button><div className="products-dropdown"><Link to="/books">Book by Harish</Link><Link to="/apps-games">Apps &amp; Games</Link><Link to="/company-hcjartholdings">HCJ ART Holdings</Link></div></div>
+        <Link to="/portfolio">Portfolio | Projects</Link><Link to="/website">Web Design</Link><Link to="/ai-project">AI Project</Link><Link to="/go-redirect-hcj-art-contact">Enquiries</Link>
+      </nav>
+      {ready && <button className="mobile-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>}
+    </div>
+    <nav aria-label="Services navigation" className="services-nav"><a href="https://theartregistry.com.au/" target="_blank" rel="noreferrer">Aboriginal Art | The Art Registry</a><Link to="/photo-editing">Graphic Design</Link><Link to="/website">Web Design Services</Link><Link to="/apps-games">UI UX</Link><Link to="/books">Book by Harish</Link><Link to="/book-formatter">Book Formatting &amp; Editing</Link></nav>
+    {open && <nav className="mobile-menu" aria-label="Mobile navigation" onClick={() => setOpen(false)}><Link to="/">Home</Link><Link to="/portfolio">Portfolio | Projects</Link><Link to="/website">Web Design</Link><Link to="/ai-project">AI Project</Link><Link to="/photo-editing">Graphic Design</Link><Link to="/apps-games">UI UX &amp; Games</Link><Link to="/books">Book by Harish</Link><Link to="/book-formatter">Book Formatting &amp; Editing</Link><Link to="/company-hcjartholdings">HCJ ART Holdings</Link><Link to="/go-redirect-hcj-art-contact">Enquiries</Link></nav>}
+  </header>;
+}
+export function SiteFooter() {
+  return <footer className="site-footer"><div className="acknowledgement">The HCJ ART acknowledges the Traditional Owners and Custodians of Country throughout Australia and recognises their continuing connection to land, waters and community. We pay our respects to their cultures and Elders, past and present.</div><div className="footer-columns">
+    <div><Link to="/" aria-label="HCJ ART home"><img src={logo.url} width="140" height="65" alt="HCJ ART"/></Link><div className="social-links"><a href="https://instagram.com/arctifyy11" aria-label="Instagram"><Instagram size={18}/></a><a href="https://linkedin.com/company/hcj-art" aria-label="LinkedIn"><Linkedin size={18}/></a></div></div>
+    <div><h3>SERVICES</h3><Link to="/website">Web Design</Link><Link to="/photo-editing">Graphics Design</Link><Link to="/book-formatter">Book Formatting &amp; Design</Link><a href="https://hcjart.com/nutriva/">Agri Business</a></div>
+    <div><h3>HELP &amp; INFORMATION</h3><Link to="/go-redirect-hcj-art-contact">Support</Link><Link to="/go-redirect-hcj-art-contact">Contact Us</Link><Link to="/books">Book By Harish Chandra Jangid</Link></div>
+    <div><h3>OUR COMPANY</h3><Link to="/company-hcjartholdings">Investors</Link><a href="https://theartregistry.com.au/">The Art Registry | Aboriginal Art</a><a href="https://artofleslie.com/customerservice-general-info-policies/privacy-policy/">Privacy Policy</a><a href="https://artofleslie.com/customerservice-general-info-policies/terms-conditions/">Terms &amp; Conditions</a><a href="https://artofleslie.com/customerservice-general-info-policies/cookie-policies/">Cookie Policies</a><a href="https://artofleslie.com/accessibility/">Accessibility</a><a href="https://artofleslie.com/customerservice-general-info-policies/">View All Policies</a></div>
+  </div><div className="footer-bottom"><span>© Copyright HCJ ART Services</span><span>SAN: 8005440001000310</span></div></footer>;
+}

@@ -1,23 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { Palette, Monitor, Gamepad2, BookOpen, Zap, Globe2, Clock, Heart } from 'lucide-react';
+import landscape from '../assets/hcj-landscape.png.asset.json';
+import { pageHead } from '../components/content-page';
+export const Route = createFileRoute('/')({ head: () => pageHead('Welcome to HCJ ART', 'Revolutionizing Digital World Through Innovation. Web design, graphics, games and book formatting by HCJ ART.'), component: Index });
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <main id="content">
+    <section className="home-intro"><img className="home-landscape" src={landscape.url} alt="Green terraced hills under a mountain sky" width="1200" height="630" fetchPriority="high"/><div className="intro-copy"><h1>Revolutionizing Digital World Through Innovation</h1><p>Dive into a world of possibilities where traditional businesses meets modern solutions.</p></div></section>
+    <section className="purpose-section"><h2>We are a purpose-driven brand and our values guide us in all that we do – from our business strategy and innovation, to how we put smile on millions of faces.</h2><div className="stats-grid"><div><strong>400+</strong><p>Orders across various services</p></div><div><strong>5</strong><p>Countries where we’re present</p></div><div><strong>35+</strong><p>Happy people we worked with</p></div><div><strong>#9</strong><p>Customer Satisfaction</p></div></div></section>
+    <section className="home-services" aria-label="Our services"><div className="service-card"><Palette/><h2>Graphics Services</h2><p>We specialize in transforming concepts into powerful brand visuals. From logos to brochures and beyond, our designs combine creativity and strategy to support your growth and strengthen your identity across every platform.</p><Link to="/photo-editing">Click here <span>→</span></Link></div><div className="service-card"><Monitor/><h2>WebDesign Services</h2><p>We create websites from low to high cost, plus consultancy services to get your business online. Go to Portfolio and Project Section to view our Latest Work in Australia and India.</p><Link to="/website">Click here <span>→</span></Link></div><div className="service-card"><Gamepad2/><h2>UI &amp; UX Work</h2><p>Our Android Game - Candy Blast 3. Unity4d Project Discontinued and much more</p><Link to="/apps-games">Click here <span>→</span></Link></div><div className="service-card"><BookOpen/><h2>Book Formatting and Designing</h2><p>We design and format professional books that are ready to publish- from clean interiors to pixel perfect layouts.</p><Link to="/book-formatter">Click here <span>→</span></Link></div></section>
+    <section className="innovation-section"><div><h2>We’re thirsty for innovation</h2><p>With 100+ Clients In Australia, from Jewellery Business to Construction Website Design or Custom Web App with Excellent UI interface. Launch your Dream Website or Web App with Hcj Art.</p><Link className="outline-button" to="/portfolio">Some of our completed projects →</Link></div><div className="benefits-grid"><div><Zap/><h3>Super Fast</h3><p>Highest Page load speed to reduce backlogs</p></div><div><Globe2/><h3>Australian Backed</h3><p>Hosted on Australian Servers</p></div><div><Clock/><h3>Quick Turnaround</h3><p>Receive Quick Support and Revisions on Project</p></div><div><Heart/><h3>#9</h3><p>Customer Satisfaction is our top Priority</p></div></div></section>
+    <section className="home-book"><div className="book-title"><span>BOOK BY HARISH</span><h2>From Love to Lessons:<br/>The Road Ahead</h2><Link to="/books">Click here for More info →</Link></div><div><h3>Order Now !</h3><p><strong>From Love to Lessons: The Road Ahead :</strong> <em>The Tale of Friendship that Blew up and Burned to ashes &amp; Self Help – Relationship and Personal Growth Tips.</em></p><p>A must-read for anyone seeking love, learning from loss, and understanding the true value of self-worth.</p><p>I was heavily inspired by Charles Kane. Just like Kane, my downfall I had the inability to create lasting and meaningful relations</p><div className="amazon-links"><a href="https://www.amazon.com/dp/B0DH6292HT">Buy Now on amazon US</a><a href="https://www.amazon.co.uk/dp/B0DH6292HT">Amazon UK</a><a href="https://www.amazon.com.au/dp/B0DH6292HT">Amazon Australia</a></div><small>Available on Every Amazon Marketplace.<br/>ASIN B0DH6292HT</small></div></section>
+  </main>;
 }

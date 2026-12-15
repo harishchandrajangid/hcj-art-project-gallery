@@ -1,0 +1,4 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { pageHead } from '../components/content-page';
+export const Route = createFileRoute('/go-redirect-hcj-art-contact')({ head: () => pageHead('Enquiries', 'Get in touch with HCJ ART about web design, graphics and book formatting.'), component: Enquiries });
+function Enquiries() { return <main id="content" className="content-page enquiries"><h1>Enquiries</h1><p>Want to start your next web design project with us?</p><a className="outline-button" href="tel:+919530305353">+91 95 3030 5353</a><div className="enquiry-links"><a href="https://instagram.com/arctifyy11" target="_blank" rel="noreferrer">Instagram</a><a href="https://linkedin.com/company/hcj-art" target="_blank" rel="noreferrer">LinkedIn</a><Link to="/portfolio">View our projects</Link></div></main>; }
