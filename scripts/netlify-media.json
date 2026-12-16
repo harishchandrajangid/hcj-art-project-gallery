@@ -198,5 +198,13 @@
   {
     "source": "https://hcjart.com/wp-content/uploads/sites/2/2025/06/Alice-Regular-400.woff",
     "path": "/__l5e/assets-v1/2f913fe4-1913-4387-8c40-e3010f7c811c/hcj-alice.woff"
+  },
+  {
+    "source": "https://hcjart.com/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-solid-900.woff2",
+    "path": "/__l5e/assets-v1/09445c04-fe7a-4a37-af1e-3a11fda56042/hcj-original-solid.woff2"
+  },
+  {
+    "source": "https://hcjart.com/wp-content/plugins/elementor/assets/lib/font-awesome/webfonts/fa-brands-400.woff2",
+    "path": "/__l5e/assets-v1/954dfc48-23e9-4892-bc2c-a68c2be6d00c/hcj-original-brands.woff2"
   }
 ]

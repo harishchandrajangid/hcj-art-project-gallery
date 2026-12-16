@@ -1,4 +1,5 @@
 # Current work
-- [x] Apply pure white backgrounds, Alice text, and the supplied green-yellow gradient; remove glass effects.
-- [x] Bundle images and Alice for Netlify, and verify the external deployment output.
+- [ ] Restore screenshot-matching homepage artwork, service blocks, and portfolio blocks.
+- [ ] Restore the original shared header and footer styling, preserving navigation.
+- [ ] Check desktop and phone layouts, links, and original media delivery.
 - Contact form intentionally omitted at the user’s request.

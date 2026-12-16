@@ -32,7 +32,7 @@ use the editor.
 ## Project conventions
 - Keep finite migrated copy in `src/content` as original Markdown; ContentPage groups service/product content into panels, WebsitePage organizes Web Design into purposeful sections, and PortfolioPage renders project cards, preserving source wording with purpose-built layouts.
 - Shared site navigation and footer render around the root Outlet so all migrated pages stay consistent.
-- Preserve original public media with Lovable Asset pointers; use semantic color tokens in styles.css for the white theme and gradient accents.
+- Preserve original public media with Lovable Asset pointers; use semantic color tokens in styles.css for the original flat pastel blocks and white page backgrounds.
 - Keep a dedicated file route for each original public page to preserve navigation and shareable URLs.
 
 - Keep image expansion in native dialogs and menu expansion in explicit button state, with keyboard dismissal and reduced-motion styling, so interactions remain accessible without extra dependencies.
@@ -40,7 +40,9 @@ use the editor.
 - Render the enquiry world map from finite Natural Earth geometry with library-managed wheel/pinch zoom and pan; do not imply selected countries are office locations.
 - Scroll reveals use IntersectionObserver after hydration, leave content visible without JavaScript, and respect reduced motion.
 
-- Keep the signature homepage artwork as a high-priority absolute image behind the copy; use solid white surfaces without glass effects.
+- Keep the original signature artwork as a high-priority absolute image behind the black homepage headline; match supplied original-site screenshots rather than introducing glass or editorial redesigns.
 - Load the Netlify adapter only when `NETLIFY=true` and disable Lovable's Nitro target there, so Netlify publishes `dist/client` without changing Lovable's deployment runtime.
 
 - Netlify builds bundle the finite original public media into the asset-pointer paths so images and Alice do not depend on Lovable-only infrastructure at runtime.
+
+- OriginalIcon uses preserved original Font Awesome glyphs, and finite portfolio appearance metadata lives alongside migrated content; this preserves original block symbols and colors without external runtime dependencies.
