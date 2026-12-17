@@ -1,5 +1,5 @@
 # Current work
-- [ ] Restore screenshot-matching homepage artwork, service blocks, and portfolio blocks.
-- [ ] Restore the original shared header and footer styling, preserving navigation.
-- [ ] Check desktop and phone layouts, links, and original media delivery.
+- [x] Reorganise Web Design into rounded, image-led content blocks.
+- [x] Remove breadcrumbs and the “HCJ ART · DESIGNED WITH PURPOSE” label from every page.
+- [x] Check Web Design and shared page headers on desktop and phone layouts.
 - Contact form intentionally omitted at the user’s request.
