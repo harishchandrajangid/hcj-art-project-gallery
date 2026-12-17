@@ -1,5 +1,6 @@
 # Current work
-- [x] Reorganise Web Design into rounded, image-led content blocks.
-- [x] Remove breadcrumbs and the “HCJ ART · DESIGNED WITH PURPOSE” label from every page.
-- [x] Check Web Design and shared page headers on desktop and phone layouts.
+- [x] Remove Business Capital Funding from Web Design.
+- [x] Replace the performance section image with three icon-led blocks.
+- [x] Move Why Choose HCJ ART into a separate four-benefit section with icons.
+- [ ] Check the updated sections on desktop and phone.
 - Contact form intentionally omitted at the user’s request.
