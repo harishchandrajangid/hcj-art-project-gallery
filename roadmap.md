@@ -1,7 +1,6 @@
 # Current work
-- [x] Remove Business Capital Funding from Web Design.
-- [x] Replace the performance section image with three icon-led blocks.
-- [x] Move Why Choose HCJ ART into a separate four-benefit section with icons.
-- [x] Rewrite and reorganise Web Design with aligned copy, performance, tools, benefits, process and hosting sections.
-- [x] Check the rewritten page on desktop and phone and run all 10 tests.
+- [ ] Redesign the Web Design technology section and add a clearly labelled UI/UX card stack.
+- [ ] Replace unconfirmed business statistics with factual service information.
+- [ ] Check desktop, narrow screens, image expansion and existing tests.
+- [ ] Add verified completed-work details once the owner confirms their projects and frameworks.
 - Contact form intentionally omitted at the user’s request.

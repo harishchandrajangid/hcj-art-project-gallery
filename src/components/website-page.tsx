@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { ArrowUpRight, Check, Gauge, Globe2, Layers, MessageSquare, MousePointerClick, Palette, Rocket, Search, Server, Smartphone, Wallet, Zap } from 'lucide-react';
+import { ArrowUpRight, Check, Code2, Gauge, Layers, MessageSquare, MousePointerClick, Palette, PenTool, Rocket, Search, Server, Smartphone, Wallet, Zap } from 'lucide-react';
 import { MarkdownBlock } from './content-page';
 
 const performanceBenefits = [
@@ -24,10 +24,22 @@ const hostingPlans = [
   { title: 'Enterprise hosting', price: 'From $200', label: 'For larger projects', description: 'Talk to us about your requirements and the right hosting setup for your business.', features: ['Discuss your project requirements', 'Confirm resources and pricing with us'], tone: 'yellow' },
 ];
 
+const technologies = [
+  { name: 'WordPress', category: 'Content management', description: 'For websites with pages, articles and content you need to update.', mark: 'W', tone: 'blue' },
+  { name: 'Gatsby', category: 'Website framework', description: 'A React-based approach for content-focused websites.', mark: 'G', tone: 'lavender' },
+  { name: 'Vercel', category: 'Deployment platform', description: 'A platform for deploying and hosting web projects.', mark: 'V', tone: 'mint' },
+  { name: 'Netlify', category: 'Deployment platform', description: 'A platform for publishing websites and managing deployments.', mark: 'N', tone: 'yellow' },
+];
+const designStages = [
+  { title: 'Structure & wireframes', label: '01 / UX planning', description: 'Plan the page hierarchy, navigation and key visitor journeys before visual styling.', Icon: Layers },
+  { title: 'Interface & design system', label: '02 / UI design', description: 'Bring typography, colours, buttons and reusable elements into a consistent visual language.', Icon: PenTool },
+  { title: 'Layouts across screens', label: '03 / Screen layouts', description: 'Consider how content, navigation and actions adapt between desktop and mobile.', Icon: Smartphone },
+];
+
 export function WebsitePage({ content }: { content: string }) {
   // Reuse the original media while giving rewritten copy an explicit layout.
   const leadImage = content.split(/^## /m)[0]?.match(/!\[[^\]]*\]\([^)]+\)/)?.[0] ?? '';
-  const frameworkImages = content.split('#### With Top Frameworks')[1]?.split(/^## /m)[0]?.match(/!\[[^\]]*\]\([^)]+\)/g)?.join('\n\n') ?? '';
+  const designImages = content.split('#### With Top Frameworks')[1]?.split(/^## /m)[0]?.match(/!\[[^\]]*\]\([^)]+\)/g)?.slice(1, 4) ?? [];
 
   return <main id="content" className="content-page website">
     <header className="page-intro"><h1>Web Design</h1><p>Thoughtful design. Faster experiences. A stronger presence online.</p></header>
@@ -37,7 +49,7 @@ export function WebsitePage({ content }: { content: string }) {
         <div className="website-lead-media"><MarkdownBlock content={leadImage} title="Web Design" priority /></div>
       </section>
 
-      <section className="website-reach" aria-label="Businesses we have helped"><Globe2 size={32} aria-hidden="true" /><div><strong>100+</strong><span>businesses helped online</span></div><p>Supporting businesses across Australia, the United Kingdom and the United States.</p></section>
+      <nav className="website-service-strip" aria-label="Explore web design services"><a href="#website-tools-title"><Code2 size={20} aria-hidden="true" />Frameworks & platforms</a><a href="#website-ui-title"><PenTool size={20} aria-hidden="true" />UI & UX design</a><Link to="/portfolio">Portfolio & projects <ArrowUpRight size={18} aria-hidden="true" /></Link></nav>
 
       <section className="website-section" aria-labelledby="website-performance-title">
         <header className="website-section-heading"><span className="website-eyebrow">Performance with purpose</span><h2 id="website-performance-title">A better experience for every visitor.</h2><p>Speed is only part of the picture. Your website should also be easy to find, easy to use and easy to explore.</p></header>
@@ -45,9 +57,16 @@ export function WebsitePage({ content }: { content: string }) {
       </section>
 
       <section className="website-section" aria-labelledby="website-tools-title">
-        <header className="website-section-heading"><span className="website-eyebrow">The right tools for your goals</span><h2 id="website-tools-title">Less complexity. More possibility.</h2><p>From a new business website to a growing digital presence, we help you choose a practical way forward.</p></header>
-        <div className="website-frameworks"><section className="content-panel website-tool-card"><span className="website-benefit-icon"><Layers size={28} aria-hidden="true" /></span><h3>A strong foundation</h3><p>We work with tools such as WordPress, Gatsby, Vercel and Netlify to bring your website or web application to life.</p><p>Build on the right foundation, then add capabilities such as SEO, analytics and search as your needs grow.</p><div className="website-framework-media"><MarkdownBlock content={frameworkImages} title="Website framework" /></div></section>
-          <section className="content-panel website-tool-card"><span className="website-benefit-icon"><Zap size={28} aria-hidden="true" /></span><h3>Keep the technical work simple</h3><p>Spend less time managing the details and more time running your business.</p><ul className="website-checklist"><li><Check size={18} aria-hidden="true" />Image optimisation and lazy loading</li><li><Check size={18} aria-hidden="true" />Streamlined code and resource loading</li><li><Check size={18} aria-hidden="true" />Websites and email newsletters</li><li><Check size={18} aria-hidden="true" />Hosting suited to your project</li></ul></section></div>
+        <header className="website-section-heading"><span className="website-eyebrow">Frameworks & platforms</span><h2 id="website-tools-title">The right foundation. Not just more technology.</h2><p>Content management, website development and deployment do different jobs. Here are the options featured in our web design services; the choice depends on your project.</p></header>
+        <div className="website-technology-grid">{technologies.map(tool => <section className={`content-panel website-technology-card website-tone-${tool.tone}`} key={tool.name}><div className="website-technology-top"><span className="website-technology-mark" aria-hidden="true">{tool.mark}</span><Code2 size={22} aria-hidden="true" /></div><span className="website-card-label">{tool.category}</span><h3>{tool.name}</h3><p>{tool.description}</p></section>)}</div>
+        <div className="website-technology-note"><Layers size={24} aria-hidden="true" /><p><strong>A practical choice for your project.</strong> We discuss how you will manage content, the features you need and your hosting requirements before agreeing on a platform.</p></div>
+      </section>
+
+      <section className="website-section" aria-labelledby="website-ui-title">
+        <header className="website-section-heading"><span className="website-eyebrow">UI & UX design</span><h2 id="website-ui-title">Good design starts before the colours.</h2><p>UX considers how people move through your website. UI brings that experience to life through clear layouts and consistent visual details.</p></header>
+        <div className="website-design-layout"><div className="website-design-intro"><span className="website-benefit-icon"><PenTool size={28} aria-hidden="true" /></span><h3>From a first sketch to a clearer experience.</h3><p>A useful website makes information easy to understand and the next step easy to find.</p><ul className="website-checklist"><li><Check size={18} aria-hidden="true" />Page structure and navigation</li><li><Check size={18} aria-hidden="true" />Typography and visual consistency</li><li><Check size={18} aria-hidden="true" />Desktop and mobile layouts</li></ul><Link className="website-plan-link" to="/portfolio">Explore portfolio & projects <ArrowUpRight size={18} aria-hidden="true" /></Link><p className="website-example-note">Illustrative design examples from our existing website are shown here. These are not presented as completed client projects.</p></div>
+          <div className="website-design-stack">{designStages.map(({ title, label, description, Icon }, index) => <section className="content-panel website-design-card" key={title}><div className="website-design-card-copy"><span className="website-card-label">{label}</span><Icon size={24} aria-hidden="true" /><h3>{title}</h3><p>{description}</p><span className="website-example-badge">Design example</span></div><div className="website-design-image"><MarkdownBlock content={(designImages[index] ?? '').replace('![]', `![${title} example]`)} title={title} /></div></section>)}</div>
+        </div>
       </section>
 
       <section className="website-section" aria-labelledby="website-why-title"><header className="website-section-heading"><span className="website-eyebrow">Your brand, thoughtfully built</span><h2 id="website-why-title">Why choose HCJ ART?</h2><p>Creative thinking and practical technology, with your business at the centre.</p></header><div className="website-benefit-grid">{designBenefits.map(({ title, description, Icon }) => <section className="content-panel website-benefit" key={title}><span className="website-benefit-icon"><Icon size={28} strokeWidth={1.7} aria-hidden="true" /></span><h3>{title}</h3><p>{description}</p></section>)}</div></section>
