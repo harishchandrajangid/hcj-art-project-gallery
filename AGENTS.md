@@ -43,6 +43,6 @@ use the editor.
 - Keep the original signature artwork as a high-priority absolute image behind the black homepage headline; match supplied original-site screenshots rather than introducing glass or editorial redesigns.
 - Load the Netlify adapter only when `NETLIFY=true` and disable Lovable's Nitro target there, so Netlify publishes `dist/client` without changing Lovable's deployment runtime.
 
-- Netlify builds bundle the finite original public media into the asset-pointer paths so images and Alice do not depend on Lovable-only infrastructure at runtime.
+- Netlify builds copy finite preserved media from public/__l5e into the asset-pointer paths; never fetch WordPress sources during deployment because that site is closed.
 
 - OriginalIcon uses preserved original Font Awesome glyphs, and finite portfolio appearance metadata lives alongside migrated content; this preserves original block symbols and colors without external runtime dependencies.

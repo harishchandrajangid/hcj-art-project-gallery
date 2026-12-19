@@ -14,6 +14,8 @@ import appCss from "../styles.css?url";
 import { ScrollReveals } from "../components/scroll-reveals";
 import { SiteHeader, SiteFooter } from "../components/site-navigation";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { GoogleTagManager } from "../components/google-tag-manager";
+import consentDefaults from "../lib/consent-defaults.js?raw";
 
 function NotFoundComponent() {
   return (
@@ -77,6 +79,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
+    scripts: [{ children: consentDefaults }],
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -113,6 +116,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <GoogleTagManager />
         <Scripts />
       </body>
     </html>
