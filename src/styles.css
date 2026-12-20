@@ -219,8 +219,42 @@ img { max-width: 100%; }
 .image-dialog::backdrop { background: color-mix(in oklab, var(--background) 90%, transparent); }
 .image-dialog img { width: 100%; max-height: 75vh; height: auto; object-fit: contain; }
 .dialog-close { position: absolute; right: 15px; top: 10px; background: var(--muted); border: 0; color: var(--foreground); border-radius: 50%; width: 30px; height: 30px; }
-.books .lead-panel { grid-column: auto; }
-.books .section-grid > .content-panel:first-child { grid-column: 1 / -1; }
+.harish-book-page h2 { font-size: clamp(28px, 3.2vw, 42px); line-height: 1.2; margin: 14px 0 22px; font-weight: 400; }
+.harish-book-page p { line-height: 1.8; }
+.harish-book-spotlight { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); background: var(--block-lavender); gap: 40px; padding: 40px; align-items: center; }
+.harish-book-art .image-preview { background: transparent; border: 0; padding: 0; }
+.harish-book-art .image-preview img { aspect-ratio: auto; max-height: 620px; width: 100%; height: auto; object-fit: contain; }
+.harish-book-lead h2 { color: var(--original-ink); font-size: clamp(32px, 4vw, 52px); }
+.harish-book-subtitle { font-size: 19px; }
+.harish-book-lead p { margin: 0 0 24px; }
+.harish-book-market-link, .harish-book-asin { display: block; margin-top: 18px; }
+.harish-book-market-link { text-decoration: underline; text-underline-offset: 4px; }
+.harish-book-asin { font-size: 13px; }
+.harish-book-about { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; margin: 50px 0; align-items: start; }
+.harish-book-page .book-kicker { display: flex; gap: 10px; align-items: center; }
+.harish-book-page .original-content { font-size: 17px; }
+.harish-book-themes { background: var(--block-pink); padding: 32px; }
+.harish-book-themes > svg { color: var(--block-pink-title); }
+.harish-book-themes h3 { font-size: 25px; margin: 18px 0; line-height: 1.3; }
+.harish-book-themes ul { list-style: disc; padding-left: 20px; line-height: 1.8; }
+.harish-book-themes li { margin: 12px 0; }
+.harish-book-marketplaces { background: var(--block-mint); padding: 40px; margin-bottom: 50px; scroll-margin-top: 30px; }
+.harish-book-marketplaces header { max-width: 720px; margin-bottom: 28px; }
+.harish-book-market-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.harish-book-market-grid a { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--background); padding: 18px; border: 1px solid var(--border); text-decoration: underline; text-underline-offset: 4px; }
+.harish-book-market-grid svg { flex-shrink: 0; }
+.harish-book-author { background: var(--block-blue); padding: 40px; }
+.harish-book-author .original-content { max-width: 880px; }
+.harish-book-service { margin-top: 40px; padding: 32px; background: var(--block-yellow); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+.harish-book-service h2 { font-size: 28px; margin: 0 0 12px; }
+.harish-book-service p { margin: 0; }
+@media (max-width: 760px) {
+ .harish-book-spotlight, .harish-book-about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+ .harish-book-spotlight, .harish-book-marketplaces, .harish-book-author { padding: 24px; }
+ .harish-book-art { max-width: 440px; margin: auto; width: 100%; }
+ .harish-book-market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .harish-book-service { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+}
 .book-formatter .content-panel { display: flex; flex-direction: column; }
 .ai-project .section-grid, .graphics .section-grid { grid-template-columns: 1fr; }
 
@@ -560,6 +594,11 @@ img { max-width: 100%; }
 .footer-columns h3 { font-size: 16px; letter-spacing: 0; margin: 0 0 25px; }
 .footer-columns > div > a { font-size: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 10px; }
 .footer-columns > div:first-child > a { border: 0; }
+.footer-columns > div:not(:first-child) > a { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; }
+.footer-columns > div > a > svg { width: 18px; height: 18px; margin-top: 3px; color: var(--primary); }
+.social-links a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid var(--border); color: var(--original-ink); }
+.footer-bottom nav a { display: inline-flex; align-items: center; gap: 6px; line-height: 1.6; }
+.footer-bottom nav a svg { width: 14px; height: 14px; flex-shrink: 0; }
 .footer-columns img { padding: 0; background: none; width: 100px; height: auto; }
 .footer-bottom { max-width: 1240px; margin: 0 auto; padding: 20px; border: 0; align-items: center; font-size: 12px; gap: 20px; }
 .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 0; }
