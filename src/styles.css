@@ -562,13 +562,22 @@ img { max-width: 100%; }
 .service-books { background: var(--block-book); }
 .service-art { min-width: 0; }
 .service-art img { width: 100%; height: auto; display: block; }
-.innovation-section { max-width: none; background: var(--original-ink); padding: 65px max(35px, calc((100% - 1160px)/2)); grid-template-columns: 1fr; gap: 40px; text-align: center; }
-.innovation-section h2 { font-size: 24px; background: none; color: var(--foreground); }
-.innovation-section > div > p { font-size: 36px; font-weight: 700; color: var(--block-green-icon); }
-.innovation-section .outline-button { color: var(--background); }
-.benefits-grid { grid-template-columns: repeat(4, 1fr); }
-.benefits-grid > div { border: 0; border-radius: 0; background: transparent; color: var(--background); }
-.benefits-grid p { color: var(--background); }
+/* Homepage service overview: white background and original pastel blocks. */
+.innovation-section { max-width: 1240px; background: var(--background); padding: 70px 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 48px; text-align: left; align-items: center; }
+.innovation-section h2 { font-size: clamp(30px, 3.5vw, 44px); line-height: 1.2; letter-spacing: 0; background: none; color: var(--original-ink); margin: 18px 0 24px; }
+.innovation-section > div > p { font-size: 18px; font-weight: 400; color: var(--muted-foreground); }
+.innovation-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.innovation-actions .outline-button { margin: 0; color: var(--primary); background: var(--background); border-radius: 0; font-size: 16px; }
+.innovation-section .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.innovation-section .benefits-grid > div { padding: 28px; border: 0; border-radius: 0; background: var(--block-mint); color: var(--original-ink); display: flex; flex-direction: column; align-items: start; }
+.innovation-section .benefits-grid > div:nth-child(2) { background: var(--block-yellow); }
+.innovation-section .benefits-grid > div:nth-child(3) { background: var(--block-blue); }
+.innovation-section .benefits-grid > div:nth-child(4) { background: var(--block-pink); }
+.innovation-section .benefits-grid h3 { font-size: 23px; }
+.innovation-section .benefits-grid p { font-size: 16px; color: var(--foreground); margin-bottom: 20px; }
+.innovation-section .benefits-grid a { margin-top: auto; color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) { .innovation-section { grid-template-columns: minmax(0, 1fr); padding: 48px 24px; } }
+@media (max-width: 520px) { .innovation-section .benefits-grid { grid-template-columns: minmax(0, 1fr); } }
 .home-book { border-radius: 0; margin-top: 70px; }
 .portfolio { max-width: 1280px; padding: 30px 16px 55px; }
 .portfolio .page-intro { max-width: none; padding: 0 100px 115px; text-align: center; }
@@ -627,7 +636,7 @@ img { max-width: 100%; }
  .project-card h3, .service-card h2 { font-size: 22px; }
  .project-card p, .service-card p { font-size: 15px; }
  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
- .innovation-section > div > p { font-size: 28px; }
+
  .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 45px 24px; }
  .footer-bottom { flex-wrap: wrap; }
 }
@@ -647,15 +656,18 @@ img { max-width: 100%; }
 .book-category > header svg { flex-shrink: 0; color: var(--primary); }
 .book-category > header h2 { margin: 0 0 8px; }
 .book-category > header p { margin: 0; color: var(--muted-foreground); line-height: 1.6; }
-.book-catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.book-catalog-card { min-width: 0; display: flex; flex-direction: column; background: var(--book-card-surface); }
+.book-catalog-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.book-catalog-card { min-width: 0; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; background: var(--book-card-surface); }
 .book-category:nth-of-type(3) { --book-card-surface: var(--block-yellow); }
 .book-category:nth-of-type(4) { --book-card-surface: var(--block-lavender); }
 .book-category:nth-of-type(5) { --book-card-surface: var(--block-pink); }
-.book-cover { padding: 26px 26px 0; }
-.book-cover .markdown-paragraph { margin: 0; }
-.book-cover .image-preview { background: var(--background); padding: 18px; }
-.book-cover .image-preview img { width: 100%; height: 290px; aspect-ratio: auto; object-fit: contain; }
+.book-work-gallery { min-width: 0; padding: 28px; background: color-mix(in oklab, var(--background) 55%, var(--book-card-surface)); display: grid; gap: 20px; }
+.book-work-gallery h4 { font-size: 22px; font-weight: 400; margin: 0; }
+.book-work-gallery > p { margin: 0; font-size: 14px; line-height: 1.6; }
+.book-work-gallery .markdown-paragraph { margin: 0; display: block; }
+.book-work-gallery .image-preview { width: 100%; display: block; background: var(--background); padding: 16px; border: 1px solid var(--border); }
+.book-work-gallery .image-preview img { display: block; width: 100%; height: auto; max-height: 560px; aspect-ratio: auto; object-fit: contain; }
+.book-details { position: sticky; top: 24px; }
 .book-details { padding: 28px; flex: 1; display: flex; flex-direction: column; }
 .book-details h3 { font-size: 25px; line-height: 1.3; margin: 12px 0 18px; }
 .book-details p { color: var(--muted-foreground); }
@@ -667,6 +679,8 @@ img { max-width: 100%; }
  .book-service-intro { grid-template-columns: 1fr; padding: 26px; gap: 24px; }
  .book-catalog-grid { grid-template-columns: 1fr; }
  .book-details { padding: 24px; }
- .book-cover { padding: 24px 24px 0; }
+ .book-catalog-card { grid-template-columns: minmax(0, 1fr); }
+ .book-details { position: static; }
+ .book-work-gallery { padding: 24px; }
  .book-author-callout { padding: 26px; }
 }
