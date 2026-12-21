@@ -1,4 +1,5 @@
 # Current work
+- [x] Restore original innovation content in blocks and add the scenic still-photo invitation before Book by Harish; desktop/phone checks, 14 tests, and 53-file media bundling passed.
 - [x] Format Book by Harish and restore footer link icons; desktop and phone checks passed.
 - [x] Restore book work galleries and redesign the homepage service overview; desktop/phone checks and all 14 tests passed.
 - [ ] Confirm the new deployment succeeds on Netlify after GitHub sync; the equivalent build and all 52 media copies passed locally.
